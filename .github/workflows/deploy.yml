@@ -55,7 +55,7 @@ jobs:
           echo "GLN_HOME_REGION=$(jq -r .homeRegion <<< "$GLN_CONFIG")" >> "$GITHUB_ENV"
           # galena-<stage>-github-lookup, beside the deploy role: it can only read.
           echo "LOOKUP_ROLE_ARN=${AWS_DEPLOY_ROLE_ARN%-deploy}-lookup" >> "$GITHUB_ENV"
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ env.LOOKUP_ROLE_ARN }}
           aws-region: ${{ env.GLN_HOME_REGION }}
@@ -150,7 +150,7 @@ jobs:
         run: |
           echo "GLN_STAGE=$(jq -r .stage <<< "$GLN_CONFIG")" >> "$GITHUB_ENV"
           echo "GLN_HOME_REGION=$(jq -r .homeRegion <<< "$GLN_CONFIG")" >> "$GITHUB_ENV"
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.GLN_HOME_REGION }}
