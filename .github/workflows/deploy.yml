@@ -55,7 +55,7 @@ jobs:
           echo "GLN_HOME_REGION=$(jq -r .homeRegion <<< "$GLN_CONFIG")" >> "$GITHUB_ENV"
           # galena-<stage>-github-lookup, beside the deploy role: it can only read.
           echo "LOOKUP_ROLE_ARN=${AWS_DEPLOY_ROLE_ARN%-deploy}-lookup" >> "$GITHUB_ENV"
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ env.LOOKUP_ROLE_ARN }}
           aws-region: ${{ env.GLN_HOME_REGION }}
@@ -84,7 +84,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1; pnpm's version is packageManager's
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -141,7 +141,7 @@ jobs:
           name: cdk-out
           path: ${{ runner.temp }}
       - run: tar -xf "$RUNNER_TEMP/cdk.out.tar"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ needs.build.outputs.node-version }}
       - name: Read the deployment config
@@ -150,7 +150,7 @@ jobs:
         run: |
           echo "GLN_STAGE=$(jq -r .stage <<< "$GLN_CONFIG")" >> "$GITHUB_ENV"
           echo "GLN_HOME_REGION=$(jq -r .homeRegion <<< "$GLN_CONFIG")" >> "$GITHUB_ENV"
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.GLN_HOME_REGION }}
